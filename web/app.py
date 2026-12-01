@@ -30,7 +30,7 @@ from flask import (
 DB_HOST = os.environ.get("DB_HOST", "db")
 DB_NAME = os.environ.get("DB_NAME", "notesapp")
 DB_USER = os.environ.get("DB_USER", "notesapp")
-DB_PASSWORD = os.environ.get("POSTGRES_PASSWORD", "notesapp_pg_pw_2024")
+DB_PASSWORD = os.environ["POSTGRES_PASSWORD"]
 # The signing key is never stored in the repository: it comes from .env.
 JWT_SECRET = os.environ.get("JWT_SECRET", "")
 if not JWT_SECRET:
@@ -40,7 +40,7 @@ if not JWT_SECRET:
     )
 if len(JWT_SECRET.encode("utf-8")) < 32:
     raise RuntimeError("JWT_SECRET must be at least 32 bytes (256 bits).")
-SECRET_KEY = os.environ.get("SECRET_KEY", "dev-session-key")
+SECRET_KEY = os.environ["SECRET_KEY"]
 HMAC_SECRET = os.environ.get("HMAC_SECRET", SECRET_KEY)
 
 # Class 3 HW: AES-GCM key (256-bit / 32 bytes) from environment
